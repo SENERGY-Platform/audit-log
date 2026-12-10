@@ -1,0 +1,6 @@
+/audit-log
+/app
+*.test
+/coverage.out
+/.idea/
+/.vscode/

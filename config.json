@@ -1,0 +1,30 @@
+{
+    "port": "8080",
+    "log_level": "info",
+
+    "kafka_url": "",
+    "consumer_group": "audit-log",
+    "topics": [
+        "devices", "hubs", "things", "graphs", "device-groups", "locations",
+        "device-types", "protocols", "concepts", "characteristics", "aspects", "aspect-classes", "functions", "device-classes",
+        "device-command-executions", "meter-extractor-applies"
+    ],
+
+    "mongo_url": "mongodb://localhost:27017",
+    "mongo_user": "",
+    "mongo_password": "",
+    "mongo_auth_source": "admin",
+    "mongo_database": "audit_log",
+    "mongo_collection": "entries",
+
+    "retention": "0",
+
+    "permissions_url": "",
+    "keycloak_cert_url": "",
+
+    "permission_cache_ttl": "30s",
+    "ws_auth_timeout": "10s",
+    "max_scan": 100000,
+    "default_limit": 50,
+    "max_limit": 1000
+}
