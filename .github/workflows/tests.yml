@@ -1,0 +1,40 @@
+name: Tests
+on:
+  push:
+    branches:
+      - master
+      - main
+      - dev
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Go
+        uses: actions/setup-go@v3
+        with:
+          go-version: '1.27'
+
+      - name: Build
+        run: go build -v ./...
+
+      # the generated OpenAPI and AsyncAPI files in docs/ are committed so the specs are readable
+      # without a build; a diff here means a handler, a message type or a topic in config.json
+      # changed and the spec was not regenerated. git diff does not see new files, hence the
+      # check for untracked ones.
+      - name: Generated API docs
+        run: |
+          go generate ./...
+          git diff --exit-code -- docs/
+          test -z "$(git ls-files --others --exclude-standard -- docs/)"
+
+      - name: Test
+        timeout-minutes: 120
+        uses: nick-fields/retry@v2
+        with:
+          max_attempts: 3
+          retry_on: error
+          timeout_minutes: 120
+          command: go test -timeout 99999s ./...
