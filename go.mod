@@ -6,7 +6,7 @@ require (
 	github.com/SENERGY-Platform/gin-middleware v0.14.5
 	github.com/SENERGY-Platform/go-service-base/struct-logger v0.8.2
 	github.com/SENERGY-Platform/models/go v0.0.0-20261210081758-236b35840102
-	github.com/SENERGY-Platform/permissions-v2 v1.2.2
+	github.com/SENERGY-Platform/permissions-v2 v1.3.1
 	github.com/SENERGY-Platform/service-commons v0.0.0-20261209082138-e19d6c29eeec
 	github.com/gin-gonic/gin v1.12.0
 	github.com/golang-jwt/jwt/v5 v5.4.0
